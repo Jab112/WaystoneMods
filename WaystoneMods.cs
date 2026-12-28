@@ -326,8 +326,8 @@ public partial class WaystoneMods : BaseSettingsPlugin<WaystoneModsSettings>
             }
         if (Settings.ShowPrice && info.PriceText != null) DrawPrice(info, rect);
 
-        // Trap price (e.g. 8 divine instead of 8 chaos): darken and cross out the whole item
-        if (Settings.CrossOutTraps && TooExpensive(info))
+        // Trap price (e.g. 8 divine instead of 8 chaos) or too few modifiers: darken and cross out the whole item
+        if ((Settings.CrossOutTraps && TooExpensive(info)) || (Settings.CrossOutLowMods && !ModsOk(info)))
         {
             Graphics.DrawBox(rect, Color.FromArgb(140, 0, 0, 0));
             var a = new Vector2(rect.Left + 3, rect.Top + 3);

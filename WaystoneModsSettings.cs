@@ -69,6 +69,9 @@ public class WaystoneModsSettings : ISettings
     [Menu("Cross out over-max prices", "Darkens waystones priced above the max and draws a red X over them")]
     public ToggleNode CrossOutTraps { get; set; } = new(true);
 
+    [Menu("Cross out waystones below the target mod count", "Same red X for e.g. 6-mod waystones when the target is 8")]
+    public ToggleNode CrossOutLowMods { get; set; } = new(true);
+
     [Menu("Match list next to other shops", "All matching waystones of a player's shop, cheapest first; #1 is marked in the shop")]
     public ToggleNode ShowMatchList { get; set; } = new(true);
 
