@@ -27,7 +27,7 @@ public class WaystoneModsSettings : ISettings
     [Menu("Badge text size")]
     public RangeNode<float> BadgeScale { get; set; } = new(1.4f, 0.8f, 3f);
 
-    [Menu("Stats must be green too", "A waystone only counts as a match if it has the target modifier count AND every shown value reaches its green threshold")]
+    [Menu("Stats must be green too", "A waystone only counts as a match if it has the target modifier count AND every shown value reaches its minimum")]
     public ToggleNode RequireGreenStats { get; set; } = new(true);
 
     [Menu("Match marker", "Green square in the bottom-right corner of matching waystones (keeps the game's own item frame visible)")]
@@ -43,22 +43,19 @@ public class WaystoneModsSettings : ISettings
     public RangeNode<float> StatScale { get; set; } = new(1.0f, 0.6f, 2f);
 
     [Submenu(CollapsedByDefault = false)]
-    public StatSettings PackSize { get; set; } = new(true, 5, 15);
+    public StatSettings PackSize { get; set; } = new(true, 15);
 
     [Submenu(CollapsedByDefault = false)]
-    public StatSettings ItemRarity { get; set; } = new(true, 20, 40);
+    public StatSettings ItemRarity { get; set; } = new(true, 40);
 
     [Submenu(CollapsedByDefault = false)]
-    public StatSettings MonsterRarity { get; set; } = new(true, 20, 40);
+    public StatSettings MonsterRarity { get; set; } = new(true, 40);
 
     [Submenu(CollapsedByDefault = false)]
-    public StatSettings MonsterEffectiveness { get; set; } = new(true, 20, 40);
+    public StatSettings MonsterEffectiveness { get; set; } = new(true, 40);
 
     [Submenu(CollapsedByDefault = false)]
-    public StatSettings WaystoneChance { get; set; } = new(true, 80, 150);
-
-    [Menu("Value colour between red and green")]
-    public ColorNode MidColor { get; set; } = new(Color.Gold);
+    public StatSettings WaystoneChance { get; set; } = new(true, 150);
 
     [Menu("Show price on waystones", "Price from the listing (\"~b/o 8 chaos\"), bottom-left of each priced waystone")]
     public ToggleNode ShowPrice { get; set; } = new(true);
@@ -72,11 +69,8 @@ public class WaystoneModsSettings : ISettings
     [Menu("Cross out waystones below the target mod count", "Same red X for e.g. 6-mod waystones when the target is 8")]
     public ToggleNode CrossOutLowMods { get; set; } = new(true);
 
-    [Menu("Cross out waystones with too low values", "Same red X when a shown value (PS, IR, MR, ME, WC with 'Show' on) is below its green threshold - even if the price fits. Values with 'Show' off are ignored")]
+    [Menu("Cross out waystones with too low values", "Same red X when a shown value (PS, IR, MR, ME, WC with 'Show' on) is below its minimum - even if the price fits. Values with 'Show' off are ignored")]
     public ToggleNode CrossOutLowStats { get; set; } = new(false);
-
-    [Menu("  ... use the red threshold instead", "Cross out only below 'Red below' instead of below 'Green from'")]
-    public ToggleNode CrossOutLowStatsRed { get; set; } = new(false);
 
     [Menu("Match list next to other shops", "All matching waystones of a player's shop, cheapest first; #1 is marked in the shop")]
     public ToggleNode ShowMatchList { get; set; } = new(true);
@@ -96,21 +90,18 @@ public class WaystoneModsSettings : ISettings
 
 public class StatSettings
 {
-    public StatSettings() : this(true, 20, 40) { }
+    public StatSettings() : this(true, 40) { }
 
-    public StatSettings(bool show, int redBelow, int greenFrom)
+    public StatSettings(bool show, int minimum)
     {
         Show = new ToggleNode(show);
-        RedBelow = new RangeNode<int>(redBelow, 0, 500);
-        GreenFrom = new RangeNode<int>(greenFrom, 0, 500);
+        GreenFrom = new RangeNode<int>(minimum, 0, 500);
     }
 
     [Menu("Show")]
     public ToggleNode Show { get; set; }
 
-    [Menu("Red below (%)")]
-    public RangeNode<int> RedBelow { get; set; }
-
-    [Menu("Green from (%)")]
+    /// <summary>One threshold: at least this = green, below = red. (Kept the old name so saved settings carry over.)</summary>
+    [Menu("Minimum (%)", "At least this = green, below = red")]
     public RangeNode<int> GreenFrom { get; set; }
 }

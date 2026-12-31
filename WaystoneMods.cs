@@ -165,15 +165,14 @@ public partial class WaystoneMods : BaseSettingsPlugin<WaystoneModsSettings>
         return true;
     }
 
-    /// <summary>A shown value (Show on) is below its cross-out threshold (green, or red if chosen)</summary>
+    /// <summary>A shown value (Show on) is below its minimum</summary>
     private bool StatsTooLow(Info i)
     {
         if (!i.Identified) return false;
         for (var k = 0; k < StatKeys.Length; k++)
         {
             var s = StatSetting(k);
-            var min = Settings.CrossOutLowStatsRed ? s.RedBelow.Value : s.GreenFrom.Value;
-            if (s.Show && i.Values[k] < min) return true;
+            if (s.Show && i.Values[k] < s.GreenFrom.Value) return true;
         }
         return false;
     }
@@ -193,9 +192,7 @@ public partial class WaystoneMods : BaseSettingsPlugin<WaystoneModsSettings>
     private Color StatColor(int k, int value)
     {
         var s = StatSetting(k);
-        if (value >= s.GreenFrom.Value) return Settings.HitColor.Value;
-        if (value < s.RedBelow.Value) return Settings.MissColor.Value;
-        return Settings.MidColor.Value;
+        return value >= s.GreenFrom.Value ? Settings.HitColor.Value : Settings.MissColor.Value;
     }
 
     // ---- centre text for the hovered waystone ----------------------------------------------
@@ -215,9 +212,9 @@ public partial class WaystoneMods : BaseSettingsPlugin<WaystoneModsSettings>
         if (!info.Identified) { big = "UNIDENTIFIED"; color = Color.Orange; }
         else
         {
-            // green = full match, gold = modifier count fine but a value too low, red = too few modifiers
+            // green = full match, red = too few modifiers or a value too low
             big = IsHit(info) ? $"{info.Total} MODS - MATCH" : ModsOk(info) ? $"{info.Total} MODS - values too low" : $"{info.Total} MODS";
-            color = IsHit(info) ? Settings.HitColor.Value : ModsOk(info) ? Settings.MidColor.Value : Settings.MissColor.Value;
+            color = IsHit(info) ? Settings.HitColor.Value : Settings.MissColor.Value;
         }
 
         var back = Color.FromArgb(200, 0, 0, 0);
