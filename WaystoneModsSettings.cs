@@ -72,6 +72,12 @@ public class WaystoneModsSettings : ISettings
     [Menu("Cross out waystones below the target mod count", "Same red X for e.g. 6-mod waystones when the target is 8")]
     public ToggleNode CrossOutLowMods { get; set; } = new(true);
 
+    [Menu("Cross out waystones with too low values", "Same red X when a shown value (PS, IR, MR, ME, WC with 'Show' on) is below its green threshold - even if the price fits. Values with 'Show' off are ignored")]
+    public ToggleNode CrossOutLowStats { get; set; } = new(false);
+
+    [Menu("  ... use the red threshold instead", "Cross out only below 'Red below' instead of below 'Green from'")]
+    public ToggleNode CrossOutLowStatsRed { get; set; } = new(false);
+
     [Menu("Match list next to other shops", "All matching waystones of a player's shop, cheapest first; #1 is marked in the shop")]
     public ToggleNode ShowMatchList { get; set; } = new(true);
 

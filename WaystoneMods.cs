@@ -165,6 +165,19 @@ public partial class WaystoneMods : BaseSettingsPlugin<WaystoneModsSettings>
         return true;
     }
 
+    /// <summary>A shown value (Show on) is below its cross-out threshold (green, or red if chosen)</summary>
+    private bool StatsTooLow(Info i)
+    {
+        if (!i.Identified) return false;
+        for (var k = 0; k < StatKeys.Length; k++)
+        {
+            var s = StatSetting(k);
+            var min = Settings.CrossOutLowStatsRed ? s.RedBelow.Value : s.GreenFrom.Value;
+            if (s.Show && i.Values[k] < min) return true;
+        }
+        return false;
+    }
+
     /// <summary>Target modifier count reached and (if required) every shown value green</summary>
     private bool IsHit(Info i) => ModsOk(i) && StatsOk(i);
 
@@ -326,8 +339,9 @@ public partial class WaystoneMods : BaseSettingsPlugin<WaystoneModsSettings>
             }
         if (Settings.ShowPrice && info.PriceText != null) DrawPrice(info, rect);
 
-        // Trap price (e.g. 8 divine instead of 8 chaos) or too few modifiers: darken and cross out the whole item
-        if ((Settings.CrossOutTraps && TooExpensive(info)) || (Settings.CrossOutLowMods && !ModsOk(info)))
+        // Trap price (e.g. 8 divine instead of 8 chaos), too few modifiers or too low values: darken and cross out
+        if ((Settings.CrossOutTraps && TooExpensive(info)) || (Settings.CrossOutLowMods && !ModsOk(info)) ||
+            (Settings.CrossOutLowStats && StatsTooLow(info)))
         {
             Graphics.DrawBox(rect, Color.FromArgb(140, 0, 0, 0));
             var a = new Vector2(rect.Left + 3, rect.Top + 3);
